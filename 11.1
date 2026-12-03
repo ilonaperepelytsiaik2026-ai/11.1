@@ -1,0 +1,71 @@
+/*Дано текстовий файл t.
+Вияснити, чи є в цьому файлі трійка сусідніх букв “OGO” або “AGA” */
+#include <iostream>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+// Прототип функції перевірки наявності трійки сусідніх букв "OGO" або "AGA" у файлі
+bool HasTripleOGOOrAGA(const string& fileName);
+
+int main()
+{
+    string fileName; // Ім'я вхідного текстового файлу
+
+    cout << "Enter file name: ";
+    cin >> fileName;
+
+    ifstream checkFile(fileName);
+    if (!checkFile.is_open())
+    {
+        cout << "Error: cannot open file '" << fileName << "'." << endl;
+        return 1;
+    }
+    checkFile.close();
+
+    bool found = HasTripleOGOOrAGA(fileName); // Результат пошуку трійки символів
+
+    if (found)
+    {
+        cout << "The file contains a triple of adjacent letters \"OGO\" or \"AGA\"." << endl;
+    }
+    else
+    {
+        cout << "The file does NOT contain a triple of adjacent letters \"OGO\" or \"AGA\"." << endl;
+    }
+
+    return 0;
+}
+
+// Реалізація функції: перевіряє, чи містить текстовий файл трійку сусідніх символів "OGO" або "AGA".
+// Повертає true, якщо така трійка знайдена, і false — якщо ні або файл не вдалося відкрити.
+bool HasTripleOGOOrAGA(const string& fileName)
+{
+    ifstream fin(fileName); // Вхідний файловий потік
+    if (!fin.is_open())
+    {
+        return false;
+    }
+
+    string line; // Поточний зчитаний рядок файлу
+    // Читаємо файл по рядках, щоб перевіряти сусідні символи в межах кожного рядка
+    while (getline(fin, line))
+    {
+        if (line.length() < 3)
+        {
+            continue;
+        }
+
+        for (size_t i = 0; i + 2 < line.length(); ++i)
+        {
+            if ((line[i] == 'O' && line[i + 1] == 'G' && line[i + 2] == 'O') ||
+                (line[i] == 'A' && line[i + 1] == 'G' && line[i + 2] == 'A'))
+            {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
